@@ -1,0 +1,13 @@
+# Ignore logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pids
+*.pid
+# Ignore runtime data
+pids
+*.pid
+runtime
+# Node Modules
+node_modules/
