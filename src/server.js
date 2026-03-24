@@ -1,20 +1,11 @@
-// Import Fastify
-const fastify = require('fastify')({ logger: true });
+import app from "./app.js";
 
-// Declare a route
-fastify.get('/', async (request, reply) => {
-    return { message: 'Hello Fastify!' };
-});
+const PORT = process.env.PORT || 5000;
 
-// Start server
-const start = async () => {
-    try {
-        await fastify.listen({ port: 3000 });
-        console.log('Server is running at http://localhost:3000');
-    } catch (err) {
-        fastify.log.error(err);
+app.listen({ port: PORT, host: "0.0.0.0" }, (err, address) => {
+    if (err) {
+        app.log.error(err);
         process.exit(1);
     }
-};
-
-start();
+    console.log(`Server running at ${address}`);
+});
