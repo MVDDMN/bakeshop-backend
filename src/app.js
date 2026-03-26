@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import fastifyJwt from "@fastify/jwt";
 import { config } from "dotenv";
+import { env } from "./config/env.config.js";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import productRoutes from "./routes/product.routes.js";
@@ -13,10 +14,10 @@ const app = Fastify({ logger: true });
 
 // Plugins
 app.register(cors);
-app.register(fastifyJwt, { secret: process.env.JWT_SECRET });
+app.register(fastifyJwt, { secret: env.JWT_SECRET });
 
-// Connect Database
-connectDB(process.env.MONGO_URI);
+// Replace process.env usage
+connectDB(env.MONGO_URI);
 
 // Routes
 app.register(authRoutes, { prefix: "/api/v1/auth" });
