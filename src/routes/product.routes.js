@@ -1,7 +1,7 @@
-import { getAllUsers } from "../controllers/user.controller.js";
-import authPlugin from "../plugins/auth.plugin.js";
+import { productSchema } from "../utils/validator.js";
+import { validateRequest } from "../middlewares/validateRequest.js";
 
-export default async function routes(fastify) {
-    fastify.register(authPlugin);
-    fastify.get("/", { preHandler: [fastify.authenticate] }, getAllUsers);
-}
+fastify.post("/", {
+    preHandler: [fastify.authenticate, validateRequest(productSchema)],
+    handler: createProduct
+});
